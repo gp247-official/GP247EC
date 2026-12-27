@@ -55,6 +55,18 @@
         <td style="padding:4px 10px;color:#71717a;" align="right">{{ gp247_language_render('order.discount') }}</td>
         <td style="padding:4px 10px;" align="right">{{ $discount }}</td>
     </tr>
+    @isset($tax)
+    <tr>
+        <td style="padding:4px 10px;color:#71717a;" align="right">{{ gp247_language_render('order.tax') }}</td>
+        <td style="padding:4px 10px;" align="right">{{ $tax }}</td>
+    </tr>
+    @endisset
+    @if (!empty($hasOtherFee))
+    <tr>
+        <td style="padding:4px 10px;color:#71717a;" align="right">{{ gp247_language_render('order.totals.other_fee') }}</td>
+        <td style="padding:4px 10px;" align="right">{{ $otherFee }}</td>
+    </tr>
+    @endif
     <tr>
         <td style="padding:10px;border-top:2px solid #fb8a3c;font-size:16px;font-weight:bold;color:#18181b;" align="right">{{ gp247_language_render('order.total') }}</td>
         <td style="padding:10px;border-top:2px solid #fb8a3c;font-size:18px;font-weight:bold;color:#be123c;" align="right">{{ $total }}</td>
