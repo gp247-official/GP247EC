@@ -27,14 +27,18 @@
                 </tr>
             </thead>
             <tbody class="divide-y divide-ink-100">
-                @php $n = 0; @endphp
+                @php
+                    // Paged from gp247/shop 3.19 on; the whole list before.
+                    $paged = $orders instanceof \Illuminate\Contracts\Pagination\Paginator;
+                    $n = $paged ? (int) $orders->firstItem() - 1 : 0;
+                @endphp
                 @foreach ($orders as $order)
                     @php $n++; @endphp
                     <tr>
                         <td class="px-4 py-3">{{ $n }}</td>
                         <td class="px-4 py-3 font-mono text-xs">#{{ $order->id }}</td>
-                        <td class="px-4 py-3 text-end font-semibold">{{ number_format($order->total) }}</td>
-                        <td class="px-4 py-3"><span class="badge-brand">{{ $statusOrder[$order->status] }}</span></td>
+                        <td class="px-4 py-3 text-end font-semibold">{{ gp247_currency_render_symbol($order->total, $order->currency) }}</td>
+                        <td class="px-4 py-3"><span class="badge-brand">{{ $statusOrder[$order->status] ?? '' }}</span></td>
                         <td class="px-4 py-3 text-ink-500">{{ $order->created_at }}</td>
                         <td class="px-4 py-3 text-end">
                             <a href="{{ gp247_route_front('customer.order_detail', ['id' => $order->id]) }}" class="text-brand-600 font-medium">{{ gp247_language_render('order.detail') }}</a>
@@ -44,5 +48,8 @@
             </tbody>
         </table>
     </div>
+    @if ($paged)
+        <div class="mt-4" data-testid="storefront-account-orders-pagination">{{ $orders->links() }}</div>
+    @endif
 @endif
 @endsection
