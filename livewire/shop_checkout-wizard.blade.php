@@ -199,7 +199,8 @@
             @endif
             <div class="sm:col-span-2">
                 <label class="label">{{ gp247_language_quickly('cart.comment', 'Comment') }}</label>
-                <textarea wire:model="comment" class="input" rows="3"></textarea>
+                <textarea wire:model="comment" class="input" rows="3" maxlength="300"></textarea>
+                @error('comment') <p class="text-xs text-accent-600 mt-1">{{ $message }}</p> @enderror
             </div>
         </div>
 
