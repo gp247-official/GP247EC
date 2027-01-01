@@ -100,7 +100,7 @@
                                                 data-testid="storefront-cart-qty">
                                             <button type="button" class="w-9 text-ink-600 hover:bg-ink-100" wire:click="updateQty('{{ $row['process_cart_id'] }}', {{ $row['process_qty'] + 1 }})" wire:loading.attr="disabled" aria-label="Increase quantity">+</button>
                                         </div>
-                                        <span class="price text-base sm:text-end">{{ gp247_currency_render($row['process_product_price_subtotal']) }}</span>
+                                        @if (gp247_config('product_price', config('app.storeId')))<span class="price text-base sm:text-end">{{ gp247_currency_render($row['process_product_price_subtotal']) }}</span>@endif
                                     </div>
                                 </div>
                             @endforeach
@@ -115,7 +115,7 @@
                                 {{ gp247_language_quickly('cart.clear_cart', 'Clear cart') }}
                             </button>
                             <span class="text-sm text-ink-600">{{ gp247_language_quickly('cart.total', 'Total') }}:
-                                <span class="price text-lg ms-1">{{ gp247_currency_render($storeSubtotal) }}</span>
+                                @if (gp247_config('product_price', config('app.storeId')))<span class="price text-lg ms-1">{{ gp247_currency_render($storeSubtotal) }}</span>@endif
                             </span>
                             <form action="{{ gp247_route_front('checkout.prepare') }}" method="POST">
                                 @csrf
@@ -139,7 +139,7 @@
                 <div class="p-4">
                     <div class="flex items-center justify-between">
                         <span class="text-sm text-ink-600">{{ gp247_language_quickly('cart.total', 'Total') }}</span>
-                        <span class="price text-xl">{{ gp247_currency_render(collect($itemsByStore)->flatMap(fn ($storeItems) => gp247_cart_process_data($storeItems))->sum('process_product_price_subtotal')) }}</span>
+                        @if (gp247_config('product_price', config('app.storeId')))<span class="price text-xl">{{ gp247_currency_render(collect($itemsByStore)->flatMap(fn ($storeItems) => gp247_cart_process_data($storeItems))->sum('process_product_price_subtotal')) }}</span>@endif
                     </div>
                     <p class="mt-3 rounded-sm bg-brand-50 px-3 py-2 text-xs text-brand-700">{{ gp247_language_quickly('cart.checkout_per_vendor_hint', 'Each vendor is checked out separately.') }}</p>
                     <a href="{{ gp247_route_front('product.all') }}" class="btn-outline btn-sm mt-4 w-full">{{ trans('Templates/GP247EC::lang.ec.continue_shopping') }}</a>

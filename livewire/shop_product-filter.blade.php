@@ -9,6 +9,7 @@
 --}}
 <div class="contents" x-data="{ filtersOpen: false }">
     @php($currencySymbol = gp247_currency_info()['symbol'] ?? gp247_currency_code())
+    @php($showPrices = (bool) gp247_config('product_price', config('app.storeId')))
     @php($ecFiltered = $sort !== '' || $price !== '' || $brand !== '' || $keyword !== '')
 
         {{-- Filter sidebar (drawer on phones) --}}
@@ -32,6 +33,7 @@
                 </div>
             </div>
 
+            @if ($showPrices)
             <div class="border-b border-ink-100 p-4">
                 <p class="mb-3 text-xs font-bold uppercase tracking-wide text-ink-900">
                     {{ gp247_language_render('filter_sort.price_range') }} <span class="font-normal text-ink-400">({{ $currencySymbol }})</span>
@@ -43,6 +45,7 @@
                 </div>
                 <button type="button" wire:click="applyPrice" class="btn-primary btn-sm mt-3 w-full" data-testid="shop-product-filter-price-apply">{{ gp247_language_render('filter_sort.apply') }}</button>
             </div>
+            @endif
 
             @if ($brands->count())
             <div class="p-4">
@@ -90,8 +93,10 @@
                         <option value="">{{ gp247_language_render('filter_sort.featured') }}</option>
                         <option value="id_desc">{{ gp247_language_render('filter_sort.id_desc') }}</option>
                         <option value="sold_desc">{{ gp247_language_render('filter_sort.best_selling') }}</option>
+                        @if ($showPrices)
                         <option value="price_asc">{{ gp247_language_render('filter_sort.price_asc') }}</option>
                         <option value="price_desc">{{ gp247_language_render('filter_sort.price_desc') }}</option>
+                        @endif
                         <option value="name_asc">{{ gp247_language_render('filter_sort.name_asc') }}</option>
                     </select>
                 </label>
